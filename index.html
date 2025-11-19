@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Login — Interface</title>
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="card" aria-labelledby="login-heading">
+        <h1 id="login-heading" class="card-title">Welcome back</h1>
+        <p class="card-sub">Sign in to continue to your account</p>
+
+        <form class="login-form" action="#" method="post" novalidate>
+          <div class="field">
+            <label for="email">Email</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              inputmode="email"
+              autocomplete="username"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="password-row">
+              <input
+                id="password"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                required
+                minlength="6"
+              />
+              <button type="button" class="toggle" aria-label="Show password">
+                Show
+              </button>
+            </div>
+          </div>
+
+          <div class="row between">
+            <label class="checkbox">
+              <input type="checkbox" name="remember" />
+              <span>Remember me</span>
+            </label>
+            <a class="link" href="#">Forgot password?</a>
+          </div>
+
+          <button class="btn" type="submit">Sign in</button>
+
+          <p class="muted">
+            Don't have an account? <a class="link" href="#">Create one</a>
+          </p>
+        </form>
+      </section>
+    </main>
+
+    <script>
+      // Small UI helpers: toggle password visibility and simple client-side validation hint
+      (function () {
+        const toggles = document.querySelectorAll(".toggle");
+        toggles.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const row =
+              btn.previousElementSibling ||
+              btn.parentElement.querySelector("input");
+            const input =
+              row.tagName === "INPUT" ? row : row.querySelector("input");
+            if (!input) return;
+            if (input.type === "password") {
+              input.type = "text";
+              btn.textContent = "Hide";
+              btn.setAttribute("aria-pressed", "true");
+            } else {
+              input.type = "password";
+              btn.textContent = "Show";
+              btn.setAttribute("aria-pressed", "false");
+            }
+          });
+        });
+
+        // lightweight submit handler to show validation messages without blocking real submit
+        const form = document.querySelector(".login-form");
+        form.addEventListener("submit", (e) => {
+          if (!form.checkValidity()) {
+            e.preventDefault();
+            form.reportValidity();
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
